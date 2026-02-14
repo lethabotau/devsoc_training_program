@@ -19,6 +19,7 @@ body {
     color: var(--text);
     font-family: "VT323", monospace;
     overflow: hidden;
+    transition: background-color 0.4s ease;
 }
   
   
@@ -115,4 +116,68 @@ body {
 .time-left,
 .time-right {
     opacity: 0.85;
+}
+
+
+body[data-time="5am"] {
+    background: #0f141a;
+  }
+  
+body[data-time="7am"] {
+    background: #33404d;
+}
+
+body[data-time="9am"] {
+    background: #6f9fbf;
+}
+body[data-time="9am"] .top-left,
+body[data-time="9am"] .top-right {
+  color: #2d5986; 
+  text-shadow: 0 1px 0 rgba(255,255,255,0.15); 
+}
+
+.stats {
+    position: absolute;
+    right: 40px;
+    bottom: 120px;
+    display: none;
+
+    width: min(560px, 86vw); 
+    font-size: 24px;
+    color: #cfd6ddd9;
+    letter-spacing: 0.3px;
+  
+  }
+  
+.stats div {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    column-gap: 12px;
+    line-height: 1.2;
+    margin: 2px 0;
+}
+  
+.stats span:first-child {
+    color: #cfd6dd73;          
+    text-align: right;
+}
+  
+.stats span:last-child,
+.stats a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+  
+.stats a {
+    color: #cfd6ddd9;
+    text-decoration: none;
+}
+  
+.stats a:hover {
+    text-decoration: underline;
+}
+
+.top-left {
+    max-width: calc(100vw - 120px);
+    white-space: normal;
 }

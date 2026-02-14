@@ -1,25 +1,43 @@
 <!DOCTYPE html>
 <html>
 
-</html>
-<head>
-    <title>Lethabo Tau</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lethabo Tau</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+    </head>
 
-<body>
-    <div class="top-left">wayyy tooo early...</div>
-    <div class="top-right" id="timeText">5am</div>
-    
-    <div class="time-scroller" aria-label="time scroller">
-        <input class="time-range" type="range" min="0" max="11" step="1" value="0" />
-        <div class="time-labels">
-          <span class="time-left">0500</span>
-          <span class="time-right">0200</span>
+    <body>
+        <div class="top-left" id="statusText">wayyy tooo early...</div>
+        <div class="top-right" id="timeText">5am</div>
+        
+        <div class="time-scroller" aria-label="time scroller">
+            <input id="timeRange" class="time-range" type="range" min="0" max="11" step="1" value="0" />
+            <div class="time-labels">
+            <span class="time-left">0500</span>
+            <span class="time-right">0200</span>
+            </div>
         </div>
-    </div>
-    <script src="script.js"></script> 
-</body>
+
+        <div class="stats" id="stats">
+            <div><span>name</span><span>Lethabo Jaden Tau</span></div>
+            <div><span>origin</span><span>Botswana</span></div>
+            <div><span>prod date:</span><span>22/08/2006</span></div>
+            <div><span>degree</span><span>Bachelor of CS/Bachelor of Ecomomics(Econometrics)</span></div>
+            <div><span>university</span><span>UNSW (obviously lmfao)</span></div>
+            <div>
+                <span>linkedin</span>
+                <a href="https://www.linkedin.com/in/lethabo-jaden-tau-6103662a5/" target="_blank" rel="noopener noreferrer">
+                  /lethabo-jaden-tau
+                </a>
+              </div>
+            <div><span>interests</span><span>listening to music/making beats, doomscrolling, history, development economics, 
+                talking about my mediocre bench press and squat, watching sitcoms, raigebaiting</span></div>
+        </div>
+        <script src="script.js"></script> 
+    </body>
+</html>
