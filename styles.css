@@ -356,3 +356,56 @@ body[data-time="3pm"] .clicker-state {
 body[data-time="5pm"] #linksState {
     display: block;
 }
+
+.yesno-state {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 15; 
+}
+  
+body[data-time="9pm"] .yesno-state {
+    display: block;
+}
+  
+
+.yesno-buttons {
+    position: fixed;
+    inset: 0;              
+    overflow: hidden;
+}
+  
+ 
+.yesno-btn {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    font-family: "VT323", monospace;
+    font-size: 34px;
+    padding: 10px 22px;
+
+    border: 1px solid rgba(207, 214, 221, 0.45);
+    background: rgba(0, 0, 0, 0.15);
+    color: rgba(207, 214, 221, 0.95);
+    cursor: pointer;
+}
+  
+  
+.yes-btn {
+    left: 46%;
+}
+  
+.no-btn {
+    left: 54%;
+    pointer-events: none; 
+}
+  
+  
+.confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+}
+  
