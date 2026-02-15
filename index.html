@@ -86,9 +86,28 @@
             <a href="https://www.youtube.com/watch?v=-4Sa-2tCoY0" target="_blank"> dab </a>
 
         </div>
+
+        <div id="yesNoState" class="yesno-state" aria-hidden="true">
+            <div class="yesno-buttons" id="yesNoArena">
+              <button id="yesBtn" class="yesno-btn yes-btn" type="button">YES</button>
+              <button
+                id="noBtn"
+                class="yesno-btn no-btn"
+                type="button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                NO
+              </button>
+            </div>
+          
+            <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+        </div>
+          
+        
         <audio id="bg-audio" src="Supermodel.mp3" loop></audio>
         <audio id="bg-audio2" src="endaudio.mp3" loop></audio>
         <script src="script.js"></script> 
         <script src="clicker.js"></script>
     </body>
-</html>
+</html> 

@@ -167,9 +167,215 @@ function animationLoop(timestampMs) {
 }
 
 function onTimeChanged(timeString) {
-  if (timeString === "3pm") {
-    initClickerOnce();
-    resetClickerUI();
-    unlockItemsIfNeeded(clickCount);
-  }
+    if (timeString === "3pm") {
+        initClickerOnce();
+        resetClickerUI();
+        unlockItemsIfNeeded(clickCount);
+    }
+    if (timeString === "9pm") {
+        initYesNoOnce();
+    }
 }
+///////////yes/no thingy////////////////////
+
+let isYesNoInitialised = false;
+
+function initYesNoOnce() {
+    if (isYesNoInitialised) return;
+    isYesNoInitialised = true;
+  
+    const arena = document.getElementById("yesNoArena");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const canvas = document.getElementById("confettiCanvas");
+  
+    if (!arena || !yesBtn || !noBtn || !canvas) return;
+  
+    // ywes
+    yesBtn.addEventListener("click", () => {
+        const r = yesBtn.getBoundingClientRect();
+        const originX = r.left + r.width / 2;
+        const originY = r.top + r.height / 2;
+        fireConfetti(canvas, 1200, originX, originY);
+    });
+  
+    //no
+    let x = 0, y = 0;
+    let tx = 0, ty = 0;
+  
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+  
+    function placeInitialNo() {
+      const r = arena.getBoundingClientRect();
+      const nb = noBtn.getBoundingClientRect();
+
+      x = (nb.left + nb.width / 2) - r.left;
+      y = (nb.top + nb.height / 2) - r.top;
+      tx = x;
+      ty = y;
+    
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      noBtn.style.transform = "translate(-50%, -50%)";
+      noBtn.style.right = "auto";
+    }
+  
+    function animate() {
+      x += (tx - x) * 0.12;   // easing factor
+      y += (ty - y) * 0.12;
+  
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+  
+      requestAnimationFrame(animate);
+    }
+  
+    function flee(mx, my) {
+      const r = arena.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+  
+      const dx = x - mx;
+      const dy = y - my;
+      const len = Math.hypot(dx, dy) || 1;
+  
+      const push = 300;
+  
+      tx = x + (dx / len) * push;
+      ty = y + (dy / len) * push;
+  
+      const padX = btn.width / 2 + 20;
+      const padY = btn.height / 2 + 20;
+  
+      tx = clamp(tx, padX, r.width - padX);
+      ty = clamp(ty, padY, r.height - padY);
+    }
+  
+    arena.addEventListener("pointermove", (e) => {
+        const r = arena.getBoundingClientRect();
+        const mx = e.clientX - r.left;
+        const my = e.clientY - r.top;
+      
+        const dist = Math.hypot(mx - x, my - y);
+      
+    
+        if (dist < 520) flee(mx, my);
+      
+        
+        if (dist < 220) {
+          const oldPush = 300;
+          const extraPush = 520; 
+          const dx = x - mx;
+          const dy = y - my;
+          const len = Math.hypot(dx, dy) || 1;
+      
+          const r2 = arena.getBoundingClientRect();
+          const btn = noBtn.getBoundingClientRect();
+          const padX = btn.width / 2 + 20;
+          const padY = btn.height / 2 + 20;
+      
+          tx = x + (dx / len) * (oldPush + extraPush);
+          ty = y + (dy / len) * (oldPush + extraPush);
+      
+          tx = clamp(tx, padX, r2.width - padX);
+          ty = clamp(ty, padY, r2.height - padY);
+        }
+    });
+      
+  
+    noBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const r = arena.getBoundingClientRect();
+      flee(e.clientX - r.left, e.clientY - r.top);
+    });
+
+    noBtn.addEventListener("pointerenter", (e) => {
+        const r = arena.getBoundingClientRect();
+        flee(e.clientX - r.left, e.clientY - r.top);
+    });
+  
+    noBtn.addEventListener("focus", () => {
+      const r = arena.getBoundingClientRect();
+      flee(r.width * 0.2, r.height * 0.5);
+    });
+  
+    placeInitialNo();
+    animate();
+}
+function resizeConfettiCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+  
+  function fireConfetti(canvas, durationMs = 1000, originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+    const ctx = resizeConfettiCanvas(canvas);
+    const particles = [];
+  
+    const count = 120;
+
+  
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 180 + Math.random() * 380;
+  
+      particles.push({
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 220,
+        size: 4 + Math.random() * 6,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 10,
+        life: durationMs,
+        age: 0,
+        color: `hsl(${Math.floor(Math.random() * 360)}, 90%, 60%)`,
+      });
+    }
+  
+    let last = null;
+    const gravity = 720;
+  
+    function frame(t) {
+      if (last === null) last = t;
+      const dt = Math.min(0.033, (t - last) / 1000);
+      last = t;
+  
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  
+      for (const p of particles) {
+        p.age += dt * 1000;
+        p.vy += gravity * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+  
+        const alpha = Math.max(0, 1 - p.age / p.life);
+  
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+      }
+  
+      const alive = particles.some((p) => p.age < p.life);
+      if (alive) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+  
+    requestAnimationFrame(frame);
+  }
+  
+  window.addEventListener("resize", () => {
+    const canvas = document.getElementById("confettiCanvas");
+    if (canvas) resizeConfettiCanvas(canvas);
+});
+  
